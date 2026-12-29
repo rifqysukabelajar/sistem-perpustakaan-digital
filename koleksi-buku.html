@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Koleksi Buku | Perpustakaan Digital</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,500;6..72,700&family=Public+Sans:wght@400;500;600&display=swap"
+    rel="stylesheet">
+  <link href="css/style.css" rel="stylesheet">
+</head>
+
+<body>
+
+  <nav class="navbar navbar-expand-lg navbar-dark pd-navbar sticky-top">
+    <div class="container">
+      <a class="navbar-brand" href="index.html">
+        <span class="brand-mark">PD</span>Perpustakaan Digital
+      </a>
+
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menuUtama"
+        aria-controls="menuUtama" aria-expanded="false" aria-label="Buka menu">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <div class="collapse navbar-collapse" id="menuUtama">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item"><a class="nav-link" href="index.html">Beranda</a></li>
+          <li class="nav-item"><a class="nav-link active" href="koleksi-buku.html" aria-current="page">Koleksi Buku</a>
+          </li>
+          <li class="nav-item"><a class="nav-link" href="data-peminjaman.html">Data Peminjaman</a></li>
+          <li class="nav-item"><a class="nav-link" href="laporan.html">Laporan</a></li>
+          <li class="nav-item"><a class="nav-link" href="formulir.html">Formulir</a></li>
+        </ul>
+
+        <a href="formulir.html#form-peminjaman" class="btn btn-gold ms-lg-3 mt-2 mt-lg-0">
+          Pinjam buku
+        </a>
+      </div>
+    </div>
+  </nav>
+
+  <main class="container py-5">
+
+    <header class="page-head">
+      <h1>Koleksi Buku</h1>
+      <p>Data utama perpustakaan: buku, anggota, dan petugas.</p>
+    </header>
+
+    <ul class="nav nav-tabs pd-tabs" role="tablist">
+      <li class="nav-item">
+        <button class="nav-link active" data-bs-toggle="tab" data-bs-target="#tab-buku" type="button" role="tab">
+          Buku
+        </button>
+      </li>
+
+      <li class="nav-item">
+        <button class="nav-link" data-bs-toggle="tab" data-bs-target="#tab-anggota" type="button" role="tab">
+          Anggota
+        </button>
+      </li>
+
+      <li class="nav-item">
+        <button class="nav-link" data-bs-toggle="tab" data-bs-target="#tab-petugas" type="button" role="tab">
+          Petugas
+        </button>
+      </li>
+    </ul>
+
+    <div class="tab-content pt-4">
+
+
+      <div class="tab-pane fade show active" id="tab-buku" role="tabpanel">
+
+        <div class="toolbar">
+          <input type="search" class="form-control pd-search" id="cari-buku"
+            placeholder="Cari judul, penulis, atau ISBN" aria-label="Cari judul, penulis, atau ISBN">
+
+          <select class="form-select pd-filter" id="filter-kategori" aria-label="Filter kategori">
+            <option value="">Semua kategori</option>
+            <option>Teknologi</option>
+            <option>Pemrograman</option>
+            <option>Jaringan Komputer</option>
+            <option>Sistem Informasi</option>
+            <option>Kecerdasan Buatan</option>
+            <option>Basis Data</option>
+            <option>Desain Web</option>
+            <option>Keamanan Siber</option>
+            <option>Data Science</option>
+            <option>Matematika</option>
+            <option>Fiksi</option>
+            <option>Bisnis dan Manajemen</option>
+          </select>
+
+          <a href="formulir.html#form-buku" class="btn btn-gold">
+            Tambah buku
+          </a>
+        </div>
+
+        <div class="table-responsive pd-table">
+          <table class="table table-hover align-middle mb-0" id="tabel-buku">
+
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Judul</th>
+                <th>ISBN</th>
+                <th>Kategori</th>
+                <th>Penerbit</th>
+                <th>Penulis</th>
+                <th>Stok</th>
+                <th>Aksi</th>
+              </tr>
+            </thead>
+
+            <tbody id="tabel-buku-body">
+
+              <tr data-stok="10">
+                <td>1</td>
+                <td><strong>Dasar-Dasar Pemrograman</strong></td>
+                <td>978-602-1111-11-1</td>
+                <td><span class="badge badge-kat">Pemrograman</span></td>
+                <td>Andi Publisher</td>
+                <td>Budi Raharjo, Abdul Kadir</td>
+                <td class="stok-buku">10</td>
+                <td>
+                  <button class="btn btn-sm btn-outline-primary btn-detail">Detail</button>
+                  <button class="btn btn-sm btn-outline-secondary btn-ubah">Ubah</button>
+                  <button class="btn btn-sm btn-outline-danger btn-hapus">Hapus</button>
+                </td>
+              </tr>
+
+              <tr data-stok="8">
+                <td>2</td>
+                <td><strong>Belajar Python untuk Pemula</strong></td>
+                <td>978-602-2222-22-2</td>
+                <td><span class="badge badge-kat">Pemrograman</span></td>
+                <td>Elex Media Komputindo</td>
+                <td>Jubilee Enterprise</td>
+                <td class="stok-buku">8</td>
+                <td>
+                  <button class="btn btn-sm btn-outline-primary btn-detail">Detail</button>
+                  <button class="btn btn-sm btn-outline-secondary btn-ubah">Ubah</button>
+                  <button class="btn btn-sm btn-outline-danger btn-hapus">Hapus</button>
+                </td>
+              </tr>
+
+              <tr data-stok="6">
+                <td>3</td>
+                <td><strong>Dasar Jaringan Komputer</strong></td>
+                <td>978-602-3333-33-3</td>
+                <td><span class="badge badge-kat">Jaringan Komputer</span></td>
+                <td>Informatika Bandung</td>
+                <td>Budi Raharjo, Rosa A.S.</td>
+                <td class="stok-buku">6</td>
+                <td>
+                  <button class="btn btn-sm btn-outline-primary btn-detail">Detail</button>
+                  <button class="btn btn-sm btn-outline-secondary btn-ubah">Ubah</button>
+                  <button class="btn btn-sm btn-outline-danger btn-hapus">Hapus</button>
+                </td>
+              </tr>
+
+              <tr data-stok="7">
+                <td>4</td>
+                <td><strong>Pengantar Sistem Informasi</strong></td>
+                <td>978-602-4444-44-4</td>
+                <td><span class="badge badge-kat">Sistem Informasi</span></td>
+                <td>Gramedia Pustaka Utama</td>
+                <td>Abdul Kadir</td>
+                <td class="stok-buku">7</td>
+                <td>
+                  <button class="btn btn-sm btn-outline-primary btn-detail">Detail</button>
+                  <button class="btn btn-sm btn-outline-secondary btn-ubah">Ubah</button>
+                  <button class="btn btn-sm btn-outline-danger btn-hapus">Hapus</button>
+                </td>
+              </tr>
+
+              <tr data-stok="5">
+                <td>5</td>
+                <td><strong>Kecerdasan Buatan</strong></td>
+                <td>978-602-5555-55-5</td>
+                <td><span class="badge badge-kat">Kecerdasan Buatan</span></td>
+                <td>Andi Publisher</td>
+                <td>M. Shalahuddin</td>
+                <td class="stok-buku">5</td>
+                <td>
+                  <button class="btn btn-sm btn-outline-primary btn-detail">Detail</button>
+                  <button class="btn btn-sm btn-outline-secondary btn-ubah">Ubah</button>
+                  <button class="btn btn-sm btn-outline-danger btn-hapus">Hapus</button>
+                </td>
+              </tr>
+
+              <tr data-stok="9">
+                <td>6</td>
+                <td><strong>Teknologi Informasi Modern</strong></td>
+                <td>978-602-6666-66-6</td>
+                <td><span class="badge badge-kat">Teknologi</span></td>
+                <td>Gramedia Pustaka Utama</td>
+                <td>Jubilee Enterprise</td>
+                <td class="stok-buku">9</td>
+                <td>
+                  <button class="btn btn-sm btn-outline-primary btn-detail">Detail</button>
+                  <button class="btn btn-sm btn-outline-secondary btn-ubah">Ubah</button>
+                  <button class="btn btn-sm btn-outline-danger btn-hapus">Hapus</button>
+                </td>
+              </tr>
+
+              <tr data-stok="4">
+                <td>7</td>
+                <td><strong>Belajar SQL dan MariaDB</strong></td>
+                <td>978-602-7777-77-7</td>
+                <td><span class="badge badge-kat">Basis Data</span></td>
+                <td>Informatika Bandung</td>
+                <td>Rosa A.S.</td>
+                <td class="stok-buku">4</td>
+                <td>
+                  <button class="btn btn-sm btn-outline-primary btn-detail">Detail</button>
+                  <button class="btn btn-sm btn-outline-secondary btn-ubah">Ubah</button>
+                  <button class="btn btn-sm btn-outline-danger btn-hapus">Hapus</button>
+                </td>
+              </tr>
+
+              <tr data-stok="8">
+                <td>8</td>
+                <td><strong>Dasar Desain Web dengan Bootstrap</strong></td>
+                <td>978-602-8888-88-8</td>
+                <td><span class="badge badge-kat">Desain Web</span></td>
+                <td>Elex Media Komputindo</td>
+                <td>Jubilee Enterprise</td>
+                <td class="stok-buku">8</td>
+                <td>
+                  <button class="btn btn-sm btn-outline-primary btn-detail">Detail</button>
+                  <button class="btn btn-sm btn-outline-secondary btn-ubah">Ubah</button>
+                  <button class="btn btn-sm btn-outline-danger btn-hapus">Hapus</button>
+                </td>
+              </tr>
+
+              <tr data-stok="3">
+                <td>9</td>
+                <td><strong>Keamanan Jaringan untuk Pemula</strong></td>
+                <td>978-602-9999-99-9</td>
+                <td><span class="badge badge-kat">Keamanan Siber</span></td>
+                <td>Andi Publisher</td>
+                <td>Budi Raharjo</td>
+                <td class="stok-buku">3</td>
+                <td>
+                  <button class="btn btn-sm btn-outline-primary btn-detail">Detail</button>
+                  <button class="btn btn-sm btn-outline-secondary btn-ubah">Ubah</button>
+                  <button class="btn btn-sm btn-outline-danger btn-hapus">Hapus</button>
+                </td>
+              </tr>
+
+              <tr data-stok="6">
+                <td>10</td>
+                <td><strong>Pengantar Data Science</strong></td>
+                <td>978-602-1010-10-0</td>
+                <td><span class="badge badge-kat">Data Science</span></td>
+                <td>Gramedia Pustaka Utama</td>
+                <td>M. Shalahuddin</td>
+                <td class="stok-buku">6</td>
+                <td>
+                  <button class="btn btn-sm btn-outline-primary btn-detail">Detail</button>
+                  <button class="btn btn-sm btn-outline-secondary btn-ubah">Ubah</button>
+                  <button class="btn btn-sm btn-outline-danger btn-hapus">Hapus</button>
+                </td>
+              </tr>
+
+              <tr data-stok="5">
+                <td>11</td>
+                <td><strong>Matematika Diskrit</strong></td>
+                <td>978-602-1212-12-2</td>
+                <td><span class="badge badge-kat">Matematika</span></td>
+                <td>Informatika Bandung</td>
+                <td>Abdul Kadir</td>
+                <td class="stok-buku">5</td>
+                <td>
+                  <button class="btn btn-sm btn-outline-primary btn-detail">Detail</button>
+                  <button class="btn btn-sm btn-outline-secondary btn-ubah">Ubah</button>
+                  <button class="btn btn-sm btn-outline-danger btn-hapus">Hapus</button>
+                </td>
+              </tr>
+
+              <tr data-stok="12">
+                <td>12</td>
+                <td><strong>Laskar Pelangi</strong></td>
+                <td>978-602-1313-13-3</td>
+                <td><span class="badge badge-kat">Fiksi</span></td>
+                <td>Gramedia Pustaka Utama</td>
+                <td>Andrea Hirata</td>
+                <td class="stok-buku">12</td>
+                <td>
+                  <button class="btn btn-sm btn-outline-primary btn-detail">Detail</button>
+                  <button class="btn btn-sm btn-outline-secondary btn-ubah">Ubah</button>
+                  <button class="btn btn-sm btn-outline-danger btn-hapus">Hapus</button>
+                </td>
+              </tr>
+
+              <tr data-stok="4">
+                <td>13</td>
+                <td><strong>Manajemen Proyek Teknologi Informasi</strong></td>
+                <td>978-602-1414-14-4</td>
+                <td><span class="badge badge-kat">Bisnis dan Manajemen</span></td>
+                <td>Elex Media Komputindo</td>
+                <td>Rosa A.S.</td>
+                <td class="stok-buku">4</td>
+                <td>
+                  <button class="btn btn-sm btn-outline-primary btn-detail">Detail</button>
+                  <button class="btn btn-sm btn-outline-secondary btn-ubah">Ubah</button>
+                  <button class="btn btn-sm btn-outline-danger btn-hapus">Hapus</button>
+                </td>
+              </tr>
+
+              <tr data-stok="10">
+                <td>14</td>
+                <td><strong>Algoritma dan Struktur Data</strong></td>
+                <td>978-602-1515-15-5</td>
+                <td><span class="badge badge-kat">Pemrograman</span></td>
+                <td>Andi Publisher</td>
+                <td>Budi Raharjo, Abdul Kadir</td>
+                <td class="stok-buku">10</td>
+                <td>
+                  <button class="btn btn-sm btn-outline-primary btn-detail">Detail</button>
+                  <button class="btn btn-sm btn-outline-secondary btn-ubah">Ubah</button>
+                  <button class="btn btn-sm btn-outline-danger btn-hapus">Hapus</button>
+                </td>
+              </tr>
+
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="tab-pane fade" id="tab-anggota" role="tabpanel">
+
+        <div class="toolbar">
+          <input type="search" class="form-control pd-search" id="cari-anggota" placeholder="Cari nama atau email"
+            aria-label="Cari nama atau email">
+
+          <a href="formulir.html#form-anggota" class="btn btn-gold">
+            Tambah anggota
+          </a>
+        </div>
+
+        <div class="table-responsive pd-table">
+          <table class="table table-hover align-middle mb-0" id="tabel-anggota">
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Nama</th>
+                <th>Email</th>
+                <th>Aksi</th>
+              </tr>
+            </thead>
+
+            <tbody id="tabel-anggota-body">
+              <tr>
+                <td>1</td>
+                <td><strong>Andi Saputra Wijaya</strong></td>
+                <td>andi@gmail.com</td>
+                <td>
+                  <button class="btn btn-sm btn-outline-primary btn-detail">Detail</button>
+                  <button class="btn btn-sm btn-outline-secondary btn-ubah">Ubah</button>
+                  <button class="btn btn-sm btn-outline-danger btn-hapus">Hapus</button>
+                </td>
+              </tr>
+
+              <tr>
+                <td>2</td>
+                <td><strong>Budi Santoso</strong></td>
+                <td>budi@gmail.com</td>
+                <td>
+                  <button class="btn btn-sm btn-outline-primary btn-detail">Detail</button>
+                  <button class="btn btn-sm btn-outline-secondary btn-ubah">Ubah</button>
+                  <button class="btn btn-sm btn-outline-danger btn-hapus">Hapus</button>
+                </td>
+              </tr>
+
+              <tr>
+                <td>3</td>
+                <td><strong>Citra Lestari</strong></td>
+                <td>citra@gmail.com</td>
+                <td>
+                  <button class="btn btn-sm btn-outline-primary btn-detail">Detail</button>
+                  <button class="btn btn-sm btn-outline-secondary btn-ubah">Ubah</button>
+                  <button class="btn btn-sm btn-outline-danger btn-hapus">Hapus</button>
+                </td>
+              </tr>
+
+              <tr>
+                <td>4</td>
+                <td><strong>Deni Pratama</strong></td>
+                <td>deni@gmail.com</td>
+                <td>
+                  <button class="btn btn-sm btn-outline-primary btn-detail">Detail</button>
+                  <button class="btn btn-sm btn-outline-secondary btn-ubah">Ubah</button>
+                  <button class="btn btn-sm btn-outline-danger btn-hapus">Hapus</button>
+                </td>
+              </tr>
+
+              <tr>
+                <td>5</td>
+                <td><strong>Eka Putri</strong></td>
+                <td>eka@gmail.com</td>
+                <td>
+                  <button class="btn btn-sm btn-outline-primary btn-detail">Detail</button>
+                  <button class="btn btn-sm btn-outline-secondary btn-ubah">Ubah</button>
+                  <button class="btn btn-sm btn-outline-danger btn-hapus">Hapus</button>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="tab-pane fade" id="tab-petugas" role="tabpanel">
+
+        <div class="toolbar">
+          <input type="search" class="form-control pd-search" id="cari-petugas" placeholder="Cari nama petugas"
+            aria-label="Cari nama petugas">
+
+          <a href="formulir.html#form-petugas" class="btn btn-gold">
+            Tambah petugas
+          </a>
+        </div>
+
+        <div class="table-responsive pd-table">
+          <table class="table table-hover align-middle mb-0" id="tabel-petugas">
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Nama petugas</th>
+                <th>Peran</th>
+                <th>Aksi</th>
+              </tr>
+            </thead>
+
+            <tbody id="tabel-petugas-body">
+              <tr>
+                <td>1</td>
+                <td><strong>Agus Setiawan</strong></td>
+                <td><span class="badge badge-role">admin</span></td>
+                <td>
+                  <button class="btn btn-sm btn-outline-primary btn-detail">Detail</button>
+                  <button class="btn btn-sm btn-outline-secondary btn-ubah">Ubah</button>
+                  <button class="btn btn-sm btn-outline-danger btn-hapus">Hapus</button>
+                </td>
+              </tr>
+
+              <tr>
+                <td>2</td>
+                <td><strong>Dina Anggraini</strong></td>
+                <td><span class="badge badge-role">pustakawan</span></td>
+                <td>
+                  <button class="btn btn-sm btn-outline-primary btn-detail">Detail</button>
+                  <button class="btn btn-sm btn-outline-secondary btn-ubah">Ubah</button>
+                  <button class="btn btn-sm btn-outline-danger btn-hapus">Hapus</button>
+                </td>
+              </tr>
+
+              <tr>
+                <td>3</td>
+                <td><strong>Rizky Firmansyah</strong></td>
+                <td><span class="badge badge-role">supervisor</span></td>
+                <td>
+                  <button class="btn btn-sm btn-outline-primary btn-detail">Detail</button>
+                  <button class="btn btn-sm btn-outline-secondary btn-ubah">Ubah</button>
+                  <button class="btn btn-sm btn-outline-danger btn-hapus">Hapus</button>
+                </td>
+              </tr>
+
+              <tr>
+                <td>4</td>
+                <td><strong>Maya Kusuma</strong></td>
+                <td><span class="badge badge-role">pustakawan</span></td>
+                <td>
+                  <button class="btn btn-sm btn-outline-primary btn-detail">Detail</button>
+                  <button class="btn btn-sm btn-outline-secondary btn-ubah">Ubah</button>
+                  <button class="btn btn-sm btn-outline-danger btn-hapus">Hapus</button>
+                </td>
+              </tr>
+
+              <tr>
+                <td>5</td>
+                <td><strong>Bagas Prakoso</strong></td>
+                <td><span class="badge badge-role">pustakawan</span></td>
+                <td>
+                  <button class="btn btn-sm btn-outline-primary btn-detail">Detail</button>
+                  <button class="btn btn-sm btn-outline-secondary btn-ubah">Ubah</button>
+                  <button class="btn btn-sm btn-outline-danger btn-hapus">Hapus</button>
+                </td>
+              </tr>
+
+              <tr>
+                <td>6</td>
+                <td><strong>Lestari Wulandari</strong></td>
+                <td><span class="badge badge-role">admin</span></td>
+                <td>
+                  <button class="btn btn-sm btn-outline-primary btn-detail">Detail</button>
+                  <button class="btn btn-sm btn-outline-secondary btn-ubah">Ubah</button>
+                  <button class="btn btn-sm btn-outline-danger btn-hapus">Hapus</button>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- MODAL DETAIL -->
+
+    <div class="modal fade" id="modal-detail" tabindex="-1" aria-labelledby="judul-detail" aria-hidden="true">
+
+      <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+
+          <div class="modal-header">
+            <h2 class="modal-title fs-5" id="judul-detail">Detail data</h2>
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Tutup"></button>
+          </div>
+
+          <div class="modal-body" id="isi-detail">
+            Isi detail ditampilkan di sini.
+          </div>
+
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+  <footer class="pd-footer">
+    <div class="container d-flex flex-column flex-md-row justify-content-between gap-1">
+      <span>Sistem Perpustakaan Digital &middot; Kelompok 13</span>
+      <span>Universitas PGRI Semarang &middot; Desain Web 2026</span>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/common.js"></script>
+  <script src="js/koleksi-buku.js"></script>
+
+</body>
+
+</html>
